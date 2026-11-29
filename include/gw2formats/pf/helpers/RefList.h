@@ -31,6 +31,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <gw2formats/base.h>
 #include <gw2formats/pf/helpers/Array.h>
+#include <gw2formats/pf/helpers/Offset.h>
 #include <gw2formats/pf/helpers/read.h>
 
 namespace gw2f {
@@ -71,18 +72,18 @@ namespace gw2f {
 				const byte* assign( const byte* p_data, size_t p_size ) {
 					auto end = p_data + p_size;
 
-					Array<int32> offsets;
+					Array<Offset> offsets;
 					p_data = offsets.assign( p_data, p_size );
 					p_size = ( end - p_data );
 
 					m_data.reset( new std::vector<T>( offsets.size( ) ) );
 
-					auto pointer = p_data - sizeof( int32 );
-					auto offset = *reinterpret_cast<const int32*>( pointer );
+					auto pointer = p_data - offsetSize( );
+					auto offset = readOffset( pointer );
 					pointer += offset;
 
 					for ( uint i = 0; i < m_data->size( ); i++ ) {
-						auto item = pointer + i * sizeof( int32 ) + offsets[i];
+						auto item = pointer + i * offsetSize( ) + offsets[i].value( );
 						if ( item >= end ) { throw std::out_of_range( "pointer went past the end of the buffer." ); }
 						size_t size = ( end - item );
 						item = read( item, size, ( *m_data )[i] );

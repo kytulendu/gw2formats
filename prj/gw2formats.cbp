@@ -133,6 +133,7 @@
 		<Unit filename="../include/gw2formats/pf/helpers/Array.h" />
 		<Unit filename="../include/gw2formats/pf/helpers/FileName.h" />
 		<Unit filename="../include/gw2formats/pf/helpers/FileReference.h" />
+		<Unit filename="../include/gw2formats/pf/helpers/Offset.h" />
 		<Unit filename="../include/gw2formats/pf/helpers/Ptr.h" />
 		<Unit filename="../include/gw2formats/pf/helpers/RefList.h" />
 		<Unit filename="../include/gw2formats/pf/helpers/String.h" />
@@ -199,6 +200,7 @@
 		<Unit filename="../src/pf/chunks/txtv_/TextPackVoices.cpp" />
 		<Unit filename="../src/pf/helpers/FileName.cpp" />
 		<Unit filename="../src/pf/helpers/FileReference.cpp" />
+		<Unit filename="../src/pf/helpers/Offset.cpp" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

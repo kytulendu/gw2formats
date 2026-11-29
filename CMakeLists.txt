@@ -83,6 +83,7 @@ set(LIBGW2FORMATS_SOURCE_FILES
     ${LIBGW2FORMATS_SOURCE_DIR}/pf/chunks/txtv_/TextPackVoices.cpp
     ${LIBGW2FORMATS_SOURCE_DIR}/pf/helpers/FileName.cpp
     ${LIBGW2FORMATS_SOURCE_DIR}/pf/helpers/FileReference.cpp
+    ${LIBGW2FORMATS_SOURCE_DIR}/pf/helpers/Offset.cpp
 )
 
 set(LIBGW2FORMATS_HEADER_FILES
@@ -174,6 +175,7 @@ set(LIBGW2FORMATS_HEADER_FILES
     ${LIBGW2FORMATS_INCLUDE_DIR}/gw2formats/pf/helpers/Array.h
     ${LIBGW2FORMATS_INCLUDE_DIR}/gw2formats/pf/helpers/FileName.h
     ${LIBGW2FORMATS_INCLUDE_DIR}/gw2formats/pf/helpers/FileReference.h
+    ${LIBGW2FORMATS_INCLUDE_DIR}/gw2formats/pf/helpers/Offset.h
     ${LIBGW2FORMATS_INCLUDE_DIR}/gw2formats/pf/helpers/Ptr.h
     ${LIBGW2FORMATS_INCLUDE_DIR}/gw2formats/pf/helpers/read.h
     ${LIBGW2FORMATS_INCLUDE_DIR}/gw2formats/pf/helpers/RefList.h
