@@ -35,6 +35,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <gw2formats/base.h>
 #include <gw2formats/pf/ChunkFactory.h>
+#include <gw2formats/pf/helpers/Offset.h>
 
 //
 // The reason this is a template is cause ChunkFactory requires the file's type
@@ -182,6 +183,13 @@ namespace gw2f {
 				return m_header ? TFileType : 0;
 			}
 
+			/** Gets the size of the offsets contained in this PackFile's chunks.
+			*  PackFiles with a descriptorType of 4 or 5 use 64-bit offsets, others
+			*  use 32-bit offsets. */
+			size_t offsetSize( ) const {
+				return ( m_header && ( m_header->descriptorType == 4 || m_header->descriptorType == 5 ) ) ? sizeof( int64 ) : sizeof( int32 );
+			}
+
 			/** Looks for a chunk with the given identifier and returns its data if
 			*  found. This data is still owned by the PackFile and must be copied if
 			*  it is to be modified.
@@ -228,6 +236,7 @@ namespace gw2f {
 				const byte* data = chunk( TId, size );
 
 				if ( data ) {
+					helpers::OffsetSizeScope scope( offsetSize( ) );
 					return std::make_shared<typename ChunkFactory<TFileType, TId>::Type>( data, size );
 				} else {
 					return nullptr;

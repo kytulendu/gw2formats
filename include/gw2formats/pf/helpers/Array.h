@@ -30,6 +30,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <vector>
 
 #include <gw2formats/base.h>
+#include <gw2formats/pf/helpers/Offset.h>
 #include <gw2formats/pf/helpers/read.h>
 
 namespace gw2f {
@@ -86,18 +87,18 @@ namespace gw2f {
 				*  \return     const byte* Pointer to the first byte after the read data. */
 				const byte* assign( const byte* p_data, size_t p_size ) {
 					if ( !p_data ) { throw std::invalid_argument( "p_data must not be null" ); }
-					if ( p_size < 2 * sizeof( int32 ) ) { throw std::invalid_argument( "p_size must be large enough to contain two 32-bit integers." ); }
+					if ( p_size < sizeof( uint32 ) + offsetSize( ) ) { throw std::invalid_argument( "p_size must be large enough to contain one 32-bit integer and one offset." ); }
 
 					// Turns out some offsets are negative, there's nothing we can do to
 					// check the safety of that without providing yet *another* parameter.
 					// ... I'll probably add that at some point, for now I trust GW2 files.
 
 					auto count = *reinterpret_cast<const uint32*>( p_data );
-					auto offset = *reinterpret_cast<const int32*>( p_data + sizeof( count ) );
-					p_size -= sizeof( count ) + sizeof( offset );
-					p_data += sizeof( count ) + sizeof( offset );
+					auto offset = readOffset( p_data + sizeof( count ) );
+					p_size -= sizeof( count ) + offsetSize( );
+					p_data += sizeof( count ) + offsetSize( );
 
-					auto pointer = p_data - sizeof( offset ) + offset;
+					auto pointer = p_data - offsetSize( ) + offset;
 					auto end = p_data + p_size;
 					if ((pointer - p_data) > 0 && ((unsigned) (pointer - p_data)) > p_size) { throw std::out_of_range("read data were larger than remaining size."); }
 					

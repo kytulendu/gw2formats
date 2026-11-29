@@ -92,6 +92,7 @@
     <ClInclude Include="..\include\gw2formats\pf\helpers\Array.h" />
     <ClInclude Include="..\include\gw2formats\pf\helpers\FileName.h" />
     <ClInclude Include="..\include\gw2formats\pf\helpers\FileReference.h" />
+    <ClInclude Include="..\include\gw2formats\pf\helpers\Offset.h" />
     <ClInclude Include="..\include\gw2formats\pf\helpers\Ptr.h" />
     <ClInclude Include="..\include\gw2formats\pf\helpers\read.h" />
     <ClInclude Include="..\include\gw2formats\pf\helpers\RefList.h" />
@@ -174,6 +175,7 @@
     <ClCompile Include="..\src\pf\chunks\txtv_\TextPackVoices.cpp" />
     <ClCompile Include="..\src\pf\helpers\FileName.cpp" />
     <ClCompile Include="..\src\pf\helpers\FileReference.cpp" />
+    <ClCompile Include="..\src\pf\helpers\Offset.cpp" />
     <ClCompile Include="..\src\StringsFile.cpp" />
     <ClCompile Include="..\src\TextureFile.cpp" />
   </ItemGroup>

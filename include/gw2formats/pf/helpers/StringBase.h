@@ -30,6 +30,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include <string>
 
 #include <gw2formats/base.h>
+#include <gw2formats/pf/helpers/Offset.h>
 #include <gw2formats/pf/helpers/Ptr.h>
 #include <gw2formats/exception/Exception.h>
 
@@ -64,13 +65,13 @@ namespace gw2f {
 
 				const byte* assign( const byte* p_data, size_t p_size ) {
 					if ( !p_data ) { throw std::invalid_argument( "p_data must not be null" ); }
-					if ( p_size < sizeof( int32 ) ) { throw std::invalid_argument( "p_size must be large enough to contain one 32-bit integer." ); }
+					if ( p_size < offsetSize( ) ) { throw std::invalid_argument( "p_size must be large enough to contain one offset." ); }
 
-					auto offset = *reinterpret_cast<const int32*>( p_data );
+					auto offset = readOffset( p_data );
 					auto pointer = reinterpret_cast<const TChar*>( p_data + offset );
 					m_data.reset( new std::basic_string<TChar>( pointer ) );
 
-					return p_data + sizeof( offset );
+					return p_data + offsetSize( );
 				}
 
 				const TChar* data( ) const {
